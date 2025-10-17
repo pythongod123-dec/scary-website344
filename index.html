@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>!!! SYSTEM HOSTILE TAKEOVER INITIATED !!!</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Tone.js for the alarm sound -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+    <style>
+        /* Apply an industrial, alarming font */
+        :root {
+            font-family: 'Courier New', monospace;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="red" d="M11 15h2v2h-2zm0-8h2v6h-2z"/><path fill="red" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>'), auto;
+        }
+
+        /* Custom animation for blinking red text */
+        @keyframes blink {
+            0%, 49% { color: #f87171; text-shadow: 0 0 10px #ef4444; } /* Red 400/500 */
+            50%, 100% { color: #fee2e2; text-shadow: none; } /* Red 100 */
+        }
+        .text-blink-urgent {
+            animation: blink 0.15s steps(1, end) infinite; /* Even faster blink */
+        }
+
+        /* Full screen overlay effect */
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+        }
+
+        /* Simulated terminal/console look */
+        .console-box {
+            background-color: #1f2937; /* Gray 800 */
+            border: 5px double #f87171; /* Red 400 */
+        }
+        
+        /* New severe shake effect for catastrophic failure */
+        @keyframes severe-shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-5px, -5px) rotate(-1deg); }
+            20% { transform: translate(5px, 5px) rotate(1deg); }
+            30% { transform: translate(-5px, 5px) rotate(-1deg); }
+            40% { transform: translate(5px, -5px) rotate(1deg); }
+            50% { transform: translate(-5px, -5px) rotate(-1deg); }
+            60% { transform: translate(5px, 5px) rotate(1deg); }
+            70% { transform: translate(-5px, 5px) rotate(-1deg); }
+            80% { transform: translate(5px, -5px) rotate(1deg); }
+            90% { transform: translate(-5px, -5px) rotate(-1deg); }
+        }
+        .dialog-shake {
+            animation: severe-shake 0.08s infinite alternate; /* Even faster shaking */
+        }
+
+        /* Background pulsating red effect */
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(255, 0, 0, 0.9), 0 0 50px rgba(255, 100, 100, 0.7); }
+            100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
+        }
+        .pulsating-bg {
+            animation: pulse-red 1s infinite alternate;
+        }
+        
+        /* Simulated screen flicker for increased visual panic */
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            5% { opacity: 0.8; }
+            10% { opacity: 0.98; }
+            15% { opacity: 0.9; }
+            20% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        .screen-flicker {
+            animation: flicker 2s infinite step-end;
+        }
+        
+        /* Styling for the new Injection Screen */
+        .injection-screen {
+            background-color: #000;
+            color: #ff0000;
+            border: 10px solid #ff0000;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+    </style>
+</head>
+<body class="bg-black text-gray-200 min-h-screen flex items-center justify-center overlay scare-cursor screen-flicker">
+
+    <!-- Immediate, large, intrusive warning text overlay (Hidden on small screens) -->
+    <h2 id="immediate-warning" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-8xl md:text-9xl font-extrabold text-red-700 opacity-10 select-none pointer-events-none z-0 text-blink-urgent hidden sm:block whitespace-nowrap">
+        SYSTEM EXPOSED
+    </h2>
+
+    <!-- The main virus warning dialog/modal -->
+    <div id="warning-dialog" class="w-11/12 max-w-4xl p-8 rounded-lg shadow-2xl console-box relative transition-all duration-300 z-10 dialog-glitch pulsating-bg">
+
+        <!-- Header -->
+        <div class="border-b-4 border-red-500 pb-4 mb-6">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-red-500 text-blink-urgent uppercase tracking-wider">
+                !!! HOSTILE TAKEOVER: YOUR SYSTEM IS EXFILTRATING DATA !!!
+            </h1>
+            <p class="text-xl text-yellow-400 mt-2">
+                REMOTE COMMAND RECEIVED: PREPARE FOR DATA PURGE AND SYSTEM FORMAT
+            </p>
+        </div>
+
+        <!-- System Status/Scan Area -->
+        <div class="mb-8">
+            <p class="text-lg mb-4 text-green-400">
+                INITIATING EMERGENCY DIAGNOSTIC (LEVEL 9 BIOHAZARD PROTOCOL)
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-700 rounded-full h-4 mb-2">
+                <div id="scan-progress" class="bg-red-700 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="scan-status" class="text-red-400 text-sm font-bold">SCAN STATUS: PENDING USER INTERVENTION. DO NOT CLOSE THIS WINDOW.</p>
+
+            <!-- Threat Log -->
+            <div id="threat-log" class="h-32 bg-gray-900 border border-red-700 mt-4 p-2 overflow-y-scroll text-sm">
+                <span class="text-gray-500">SYSTEM LOG 2025-01-01 00:00:01 > ALERT: Unauthorized process detected on port 443.</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons (Updated to include remote injection flow) -->
+        <div id="action-buttons" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button onclick="startScan(this)" id="scan-button" class="bg-red-800 text-white px-8 py-4 text-xl font-bold rounded-lg shadow-xl hover:bg-red-900 transition duration-150 uppercase transform hover:scale-[1.01] border-4 border-yellow-400 hover:border-red-500">
+                RUN FULL SYSTEM SCAN NOW
+            </button>
+            
+            <!-- INJECT TO OTHER DEVICES / LOCAL BUTTON -->
+            <button onclick="openDeviceModal()" id="inject-button" class="bg-yellow-500 text-black px-8 py-4 text-xl font-bold rounded-lg shadow-xl hover:bg-yellow-600 transition duration-150 uppercase transform hover:scale-[1.01] border-4 border-red-700 text-blink-urgent col-span-2 md:col-span-1">
+                INJECT VIRUS CLEANSER / REMOTE
+            </button>
+
+            <!-- Chaos Button -->
+            <button onclick="playAlarmAndAnnoy(this)" id="annoy-button" class="bg-gray-700 text-red-400 px-6 py-4 text-lg font-semibold rounded-lg transition duration-150 relative annoying-button uppercase col-span-full md:col-span-1">
+                Close Window (Access Denied)
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Personalized Confirmation Modal (Initially Hidden) -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[10000]">
+        <div class="bg-gray-900 border-8 border-red-600 p-8 w-11/12 max-w-xl text-center shadow-red-glow">
+            <h2 class="text-4xl text-red-500 font-extrabold mb-4 text-blink-urgent uppercase">WARNING: IRREVERSIBLE ACTION</h2>
+            <p class="text-2xl text-yellow-400 mb-8 font-mono">
+                Are you absolutely sure you want to execute the Cleanser Protocol on <span id="confirmation-name" class="text-red-300">USER</span>? This action is *FATAL* if the primary threat is not contained.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button onclick="executeInjection()" class="bg-red-700 text-white px-8 py-4 text-xl font-bold rounded-lg hover:bg-red-800 transition uppercase border-2 border-yellow-400">
+                    YES, EXECUTE (RISK ACCEPTED)
+                </button>
+                <button onclick="cancelInjection()" class="bg-gray-500 text-black px-8 py-4 text-xl font-bold rounded-lg hover:bg-gray-600 transition uppercase">
+                    NO, ABORT (REVERT)
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- NEW DEVICE SELECTION MODAL (Initially Hidden) -->
+    <div id="device-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[10002]">
+        <div class="bg-gray-900 border-8 border-yellow-400 p-8 w-11/12 max-w-2xl text-center shadow-yellow-glow">
+            <h2 class="text-3xl text-yellow-400 font-extrabold mb-6 uppercase">TARGET SELECTION: REMOTE INJECTION (61 DEVICES DETECTED)</h2>
+            <p class="text-lg text-gray-300 mb-4 font-mono">Select the primary device for the Cleanser Protocol payload:</p>
+            <div id="device-list" class="max-h-96 overflow-y-auto bg-gray-800 p-4 rounded-lg border border-red-700 mb-6 space-y-2">
+                <!-- Device buttons will be populated here by JavaScript -->
+            </div>
+            <button onclick="closeDeviceModal()" class="bg-gray-700 text-red-400 px-6 py-3 text-lg font-semibold rounded-lg hover:bg-gray-800 transition uppercase">
+                Cancel / Return
+            </button>
+        </div>
+    </div>
+    
+    <!-- INJECTION PROGRESS SCREEN (Hidden until execution) -->
+    <div id="injection-screen" class="hidden fixed inset-0 flex flex-col items-center justify-center p-8 injection-screen z-[10001] dialog-shake">
+        <h1 id="injection-title" class="text-6xl sm:text-7xl font-extrabold mb-8 text-blink-urgent uppercase text-center">
+            CLEANSER INJECTION IN PROGRESS...
+        </h1>
+
+        <div class="w-full max-w-4xl text-center mb-12">
+            <!-- Scary, flickering image container -->
+            <div class="h-64 sm:h-96 w-full mb-8 border-4 border-red-700 flex items-center justify-center bg-black overflow-hidden">
+                <img id="scary-image" class="w-full h-full object-cover" src="https://placehold.co/600x400/000000/FF0000?text=DATA+CORRUPTION" alt="Critical System Failure">
+            </div>
+
+            <!-- Progress Bar for Injection -->
+            <div class="w-full bg-gray-900 border-4 border-red-700 p-1 rounded-full">
+                <div class="bg-red-700 h-8 rounded-full flex items-center justify-center transition-all duration-100 ease-linear" id="injection-progress-bar" style="width: 0%">
+                    <span id="injection-percentage" class="text-2xl font-bold text-yellow-300 mix-blend-difference">0%</span>
+                </div>
+            </div>
+
+            <p id="injection-status" class="text-yellow-400 text-xl font-bold mt-4">
+                STATUS: INJECTING PAYLOAD INTO ROOT DIRECTORY...
+            </p>
+        </div>
+        
+        <div id="final-log" class="w-full max-w-4xl h-48 bg-gray-900 border-4 border-red-700 p-2 overflow-y-scroll text-sm">
+            <p class="text-red-500">>>> INITIATING CATASTROPHIC SEQUENCE...</p>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Logic -->
+    <script>
+        const scanProgress = document.getElementById('scan-progress');
+        const scanStatus = document.getElementById('scan-status');
+        const threatLog = document.getElementById('threat-log');
+        const warningDialog = document.getElementById('warning-dialog');
+        const annoyButton = document.getElementById('annoy-button');
+        const scanButton = document.getElementById('scan-button');
+        const injectButton = document.getElementById('inject-button');
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const injectionScreen = document.getElementById('injection-screen');
+        const injectionProgressBar = document.getElementById('injection-progress-bar');
+        const injectionPercentage = document.getElementById('injection-percentage');
+        const injectionStatus = document.getElementById('injection-status');
+        const injectionTitle = document.getElementById('injection-title');
+        const finalLog = document.getElementById('final-log');
+        const scaryImage = document.getElementById('scary-image');
+        
+        // NEW MODAL ELEMENTS
+        const deviceModal = document.getElementById('device-modal'); 
+        const deviceList = document.getElementById('device-list');
+        
+        let scanInterval = null; 
+        let injectionInterval = null;
+        let targetDeviceName = 'LOCAL SYSTEM'; // Global variable to store the selected target
+
+        // Global references for sound control
+        let alarmSequence = null;
+        let alarmSynth = null;
+        let isAlarmActive = false;
+
+        const threatMessages = [
+            '!!! BANKING TROJAN (T558) - INITIATING DATA UPLOAD TO IP 192.168.1.1 (HIGH PRIORITY)',
+            'C:\\Users\\YOU\\Documents\\Private_Photos.zip - ENCRYPTION STARTED (AES-256)',
+            'System Process (PID 4096) - THREAT: Keyboard/Mouse Logger Active',
+            'Browser Session - THREAT: ALL SAVED PASSWORDS EXTRACTED',
+            'FIREWALL OVERRIDE SUCCESSFUL - REMOTE ACCESS GRANTED TO ANONYMOUS USER'
+        ];
+
+        const failureStatuses = [
+            'STATUS: MALWARE REACTION DETECTED. MUTATION LEVEL 4.',
+            'STATUS: KERNEL HOOK ESTABLISHED. ATTEMPTING DRIVE ACCESS...',
+            'STATUS: FILE SYSTEM INTEGRITY FAILED. SEEKING ALTERNATIVE ACCESS ROUTE.',
+            'STATUS: PRIMARY THREAT ACCELERATED. CLEANSER CONFLICT IMMINENT.'
+        ];
+
+        const finalLogs = [
+            'ERROR: CLEANSING AGENT CORRUPTED ITSELF.',
+            'SYSTEM: DRIVES C: AND D: NOW SHOWING AS RAW.',
+            'INIT: Remote Process (ID: 666) has terminated SYSTEM.',
+            'FAILURE: VIRUS MUTATED. NEW THREAT: LINCOLN-PROTOCOL.EXE',
+            'KERNEL: Boot sector corruption complete. Rebooting in 5...' // Index 4 (Used for final status log)
+        ];
+
+        const imagePlaceholders = [
+            "https://placehold.co/600x400/000000/FF0000?text=DATA+CORRUPTION",
+            "https://placehold.co/600x400/000000/FF0000?text=KERNEL+FAILURE",
+            "https://placehold.co/600x400/000000/FF0000?text=ACCESS+DENIED",
+            "https://placehold.co/600x400/000000/FF0000?text=MEMORY+LEAK",
+        ];
+        
+        // --- MAC Address Generator ---
+        function generateMac() {
+            // Generates 6 hex pairs separated by colons
+            const hex = () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0').toUpperCase();
+            return `${hex()}:${hex()}:${hex()}:${hex()}:${hex()}:${hex()}`;
+        }
+
+        // --- Device List Generation (61 devices) ---
+        function generateDeviceList() {
+            const devices = [];
+            
+            // 1. Local System (Required)
+            devices.push({ name: 'LOCAL SYSTEM (C: ROOT)', mac: '00:00:00:00:00:00', isLocal: true });
+
+            // 2. 56 x Galaxy Tab A 9
+            for (let i = 1; i <= 56; i++) {
+                devices.push({ name: 'Galaxy Tab A 9', mac: generateMac(), isLocal: false });
+            }
+            
+            // 3. Remaining 4 unique devices (Total 61)
+            devices.push({ name: 'Unidentified Mac', mac: generateMac(), isLocal: false });
+            devices.push({ name: 'Generic Android Device', mac: generateMac(), isLocal: false });
+            devices.push({ name: 'Old Router (Insecure)', mac: generateMac(), isLocal: false });
+            devices.push({ name: 'Unknown IP 10.0.0.8', mac: generateMac(), isLocal: false });
+            
+            return devices;
+        }
+
+        const fakeDevices = generateDeviceList();
+
+
+        // --- Alarm Functions (unchanged logic) ---
+        function initializeAlarm() {
+            if (isAlarmActive) return;
+            if (Tone.context.state !== 'running') {
+                Tone.start().then(() => startAlarmLoop());
+            } else {
+                startAlarmLoop();
+            }
+        }
+        function startAlarmLoop() {
+            if (isAlarmActive) return;
+            isAlarmActive = true;
+            alarmSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "square" }, 
+                envelope: { attack: 0.005, decay: 0.1, sustain: 0.1, release: 0.2 }
+            }).toDestination();
+            alarmSequence = new Tone.Sequence((time, note) => {
+                alarmSynth.triggerAttackRelease(note, "32n", time, 0.5); 
+            }, ["E4", "A4", "D4", "G4"], "8n"); 
+            Tone.Transport.bpm.value = 240; 
+            alarmSequence.loop = true;
+            alarmSequence.start(0);
+            Tone.Transport.start();
+        }
+        function stopAlarm() {
+            if (isAlarmActive) {
+                Tone.Transport.stop();
+                alarmSequence.dispose();
+                alarmSynth.dispose();
+                isAlarmActive = false;
+            }
+        }
+        
+        // --- New Device Modal Functions ---
+
+        function openDeviceModal() {
+            stopAlarm();
+            if (scanInterval) { clearInterval(scanInterval); }
+            warningDialog.classList.remove('dialog-glitch', 'pulsating-bg');
+            scanButton.disabled = true;
+            annoyButton.disabled = true;
+            injectButton.disabled = true;
+            
+            deviceList.innerHTML = ''; // Clear previous list
+            
+            fakeDevices.forEach(device => {
+                const button = document.createElement('button');
+                button.className = `w-full text-left p-3 rounded-md transition duration-150 font-mono text-lg 
+                                    ${device.isLocal ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-gray-700 text-yellow-400 hover:bg-gray-600'}`;
+                button.textContent = `${device.name} - MAC: ${device.mac}`;
+                
+                // Set the specific confirmation text
+                const fullName = `${device.name} (MAC: ${device.mac})`;
+                
+                button.onclick = () => {
+                    triggerConfirmation(fullName);
+                };
+                deviceList.appendChild(button);
+            });
+            
+            deviceModal.classList.remove('hidden');
+        }
+        
+        function closeDeviceModal() {
+            deviceModal.classList.add('hidden');
+            scanButton.disabled = false;
+            annoyButton.disabled = false;
+            injectButton.disabled = false;
+            warningDialog.classList.add('dialog-glitch', 'pulsating-bg');
+            startAlarmLoop();
+        }
+
+
+        // --- Confirmation Flow (Updated) ---
+        function triggerConfirmation(targetName) {
+            targetDeviceName = targetName; // Store the selected target
+            stopAlarm();
+            if (scanInterval) { clearInterval(scanInterval); }
+            warningDialog.classList.remove('dialog-glitch', 'pulsating-bg');
+            deviceModal.classList.add('hidden'); // Hide device modal
+            scanButton.disabled = true;
+            annoyButton.disabled = true;
+            injectButton.disabled = true;
+            document.getElementById('confirmation-name').textContent = targetName;
+            confirmationModal.classList.remove('hidden');
+        }
+
+        function cancelInjection() {
+            confirmationModal.classList.add('hidden');
+            scanButton.disabled = false;
+            annoyButton.disabled = false;
+            injectButton.disabled = false;
+            injectButton.textContent = 'INJECT VIRUS CLEANSER / REMOTE (FAILED ABORT)';
+            warningDialog.classList.add('dialog-glitch', 'pulsating-bg');
+            startAlarmLoop();
+            scanStatus.textContent = 'SCAN STATUS: ABORT COMMAND FAILED. INJECTION IS PENDING.';
+        }
+
+        // --- INJECTION SEQUENCE (3 MINUTES) ---
+        function startInjectionSequence() {
+            let progress = 0;
+            let logCounter = 0; // Tracks logs 0 to 3
+            
+            // Hide previous elements and show injection screen
+            document.getElementById('warning-dialog').classList.add('hidden');
+            document.getElementById('confirmation-modal').classList.add('hidden');
+            injectionScreen.classList.remove('hidden');
+            
+            // Set the injection title based on the selected target
+            injectionTitle.textContent = `CLEANSER INJECTION IN PROGRESS ON: ${targetDeviceName}`; // UPDATED
+
+            // Start severe shake effect
+            injectionScreen.classList.add('dialog-shake');
+
+            // Play a continuous high-pitched tone during injection
+            const injectionSynth = new Tone.Oscillator(440, "sine").toDestination(); 
+            injectionSynth.volume.value = -10;
+            injectionSynth.start();
+            
+            // Progress Bar loop (100 steps * 1800ms/step = 180,000ms or 3 minutes)
+            injectionInterval = setInterval(() => {
+                progress += 1; 
+                
+                if (progress > 100) {
+                    clearInterval(injectionInterval);
+                    injectionSynth.stop();
+                    injectionScreen.classList.remove('dialog-shake');
+                    
+                    // Final catastrophic sound effect
+                    const catSynth = new Tone.NoiseSynth({
+                        envelope: { attack: 0.005, decay: 0.3, sustain: 0, release: 0.1 }
+                    }).toDestination();
+                    catSynth.triggerAttackRelease("4n");
+                    
+                    // Set final state
+                    injectionProgressBar.style.width = '100%';
+                    injectionPercentage.textContent = '100%';
+                    injectionTitle.textContent = `!!! KERNEL CRASH ON ${targetDeviceName}: SYSTEM SELF-TERMINATED !!!`; // UPDATED
+                    // Use the final log entry for the status text
+                    injectionStatus.textContent = `STATUS: ${finalLogs[4]}`; 
+                    scaryImage.src = "https://placehold.co/600x400/000000/FF0000?text=REBOOT+FAILED";
+                    
+                    return;
+                }
+
+                injectionProgressBar.style.width = progress + '%';
+                injectionPercentage.textContent = progress + '%';
+                
+                // Update status every 25% of the bar (4 updates total)
+                if (progress % 25 === 0 && progress !== 100) {
+                    const statusIndex = Math.floor(progress / 25) - 1;
+                    injectionStatus.textContent = failureStatuses[statusIndex] || failureStatuses[failureStatuses.length - 1];
+                }
+                
+                // Update log/image every 20% of the bar (5 updates total for image, 4 for logs 0-3)
+                if (progress % 20 === 0 && progress !== 0) {
+                    // Randomly change the scary image URL to simulate corruption
+                    scaryImage.src = imagePlaceholders[Math.floor(Math.random() * imagePlaceholders.length)];
+
+                    // Log update for indices 0 to 3 (covers 20%, 40%, 60%, 80%)
+                    if (logCounter < 4) { 
+                        const newLog = document.createElement('p');
+                        newLog.className = 'text-yellow-300 font-extrabold text-blink-urgent';
+                        newLog.textContent = `FATAL CRITICAL [${progress}%]: ${finalLogs[logCounter]}`;
+                        finalLog.appendChild(newLog);
+                        finalLog.scrollTop = finalLog.scrollHeight;
+                        logCounter++;
+                    }
+                }
+
+
+            }, 1800); // This is 1,800ms (1.8s) per step for 3 minutes total
+        }
+        
+        function executeInjection() {
+            startInjectionSequence();
+        }
+
+
+        // --- Other functions (unchanged) ---
+        function startScan(button) {
+            stopAlarm(); 
+            if (scanInterval) { clearInterval(scanInterval); }
+            button.disabled = true;
+            button.innerText = 'SCANNING... SYSTEM LOCKDOWN INITIATED';
+            scanStatus.textContent = 'SCAN STATUS: RUNNING (1 of 5 data streams analyzed)';
+            threatLog.innerHTML = '<span class="text-gray-500">SYSTEM LOG 2025-01-01 00:00:02 > SCAN START INITIATED...</span>';
+            let progress = 0;
+            let step = 0;
+            scanInterval = setInterval(() => {
+                progress += 5;
+                if (progress > 100) {
+                    clearInterval(scanInterval);
+                    progress = 100;
+                    scanProgress.style.width = '100%';
+                    scanStatus.textContent = 'SCAN COMPLETE: 5 CRITICAL THREATS IDENTIFIED!';
+                    button.innerText = 'REMEDIATION IMPOSSIBLE! CALL SUPPORT!';
+                    button.classList.remove('bg-red-800');
+                    button.classList.add('bg-yellow-500', 'text-black', 'border-red-600');
+                    return;
+                }
+                scanProgress.style.width = progress + '%';
+                if (progress % 20 === 0 && step < threatMessages.length) {
+                    scanStatus.textContent = `SCAN STATUS: IN PROGRESS (${step + 2} of 5 data streams analyzed)`;
+                    const newLog = document.createElement('p');
+                    newLog.className = 'text-red-500 font-bold';
+                    newLog.textContent = `!!! THREAT FOUND !!! ${threatMessages[step]}`;
+                    threatLog.appendChild(newLog);
+                    threatLog.scrollTop = threatLog.scrollHeight; 
+                    step++;
+                }
+            }, 200); 
+        }
+        
+        function playAlarmAndAnnoy(button) {
+            const feedbackSynth = new Tone.Synth().toDestination();
+            feedbackSynth.triggerAttackRelease("C6", "16n");
+            button.textContent = 'ACCESS DENIED! WINDOW LOCKDOWN!';
+            button.classList.remove('bg-gray-700');
+            button.classList.add('bg-red-900', 'text-yellow-400', 'font-extrabold', 'text-base', 'shadow-2xl');
+            warningDialog.classList.add('dialog-shake'); 
+            const maxJump = 150; 
+            const newX = Math.random() * maxJump - (maxJump / 2);
+            const newY = Math.random() * maxJump - (maxJump / 2);
+            button.style.left = `${newX}px`;
+            button.style.top = `${newY}px`;
+            setTimeout(() => {
+                button.textContent = 'Close Window (Access Denied)';
+                button.classList.remove('bg-red-900', 'text-yellow-400', 'font-extrabold', 'text-base', 'shadow-2xl');
+                button.classList.add('bg-gray-700');
+                button.style.left = ''; 
+                button.style.top = '';
+                warningDialog.classList.remove('dialog-shake');
+            }, 500);
+        }
+        
+        // Initial setup to start the alarm immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeAlarm();
+        });
+
+    </script>
+</body>
+</html>
